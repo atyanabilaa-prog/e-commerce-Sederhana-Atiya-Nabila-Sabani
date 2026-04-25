@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TYA-TLE Tumbler Shop</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 0;
+        background: #ffe4ec;
+      }
+
+      header {
+        background: linear-gradient(90deg, #fbcfe8, #f9a8d4);
+        color: #fff;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+      }
+
+      nav a {
+        color: white;
+        margin: 0 10px;
+        text-decoration: none;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      nav a:hover {
+        opacity: 0.8;
+      }
+
+      .hero {
+        background: url("Blackground.jpeg");
+        color: white;
+        text-align: center;
+        padding: 100px 20px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      .hero button {
+        padding: 12px 25px;
+        background: #f472b6;
+        border: none;
+        color: white;
+        cursor: pointer;
+        border-radius: 25px;
+      }
+      .hero button:hover {
+        background: #ec4899;
+      }
+
+      .produk {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .card {
+        background: #fff0f6;
+        border-radius: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        text-align: center;
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: scale(1.05);
+      }
+
+      .card img {
+        width: 100%;
+        border-radius: 15px;
+      }
+
+      .card button {
+        background: #f9a8d4;
+        color: white;
+        border: none;
+        padding: 10px;
+        cursor: pointer;
+        border-radius: 20px;
+        margin-top: 10px;
+      }
+
+      .card button:hover {
+        background: #f472b6;
+      }
+
+      footer {
+        background: #f9a8d4;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img src="logo.jpeg" />
+        <h2>TYA-TLE</h2>
+      </div>
+
+      <nav>
+        <a onclick="showSection('home')">Home</a>
+        <a onclick="showSection('produk')">Produk</a>
+        <a onclick="showSection('kategori')">Kategori</a>
+        <a onclick="showSection('keranjang')"
+          >Keranjang (<span id="cart-count">0</span>)</a
+        >
+      </nav>
+    </header>
+
+    <section id="home" class="hero">
+      <h1>Selamat Datang di Toko Online</h1>
+      <p>Tumbler gemas pink favorit kamu!</p>
+      <button onclick="showSection('produk')">Belanja Sekarang</button>
+    </section>
+
+    <section id="produk" style="display: none">
+      <h2 style="text-align: center">Produk Tumbler</h2>
+
+      <div class="produk">
+        <div class="card">
+          <img src="Fluffy Bunny Sparkle.jpg.jpeg" />
+          <h3>Fluffy Bunny Sparkle</h3>
+          <p>Rp 120.000</p>
+          <button onclick="addToCart('Tumbler Pink Cute', 45000)">
+            Tambah ke Keranjang
+          </button>
+        </div>
+
+        <div class="card">
+          <img src="Tumbler Pinky Sparkle.jpg.jpeg" />
+          <h3>Pinky Sparkle</h3>
+          <p>Rp 149.000</p>
+          <button onclick="addToCart('Tumbler Strawberry', 50000)">
+            Tambah ke Keranjang
+          </button>
+        </div>
+
+        <div class="card">
+          <img src="Mochi Ribbon.jpg.jpeg" />
+          <h3>Mochi Ribbon</h3>
+          <p>Rp 110.000</p>
+          <button onclick="addToCart('Tumbler Love Pink', 40000)">
+            Tambah ke Keranjang
+          </button>
+        </div>
+
+        <div class="card">
+          <img src="Milky Bear.jpg.jpeg" />
+          <h3>Milky Bear</h3>
+          <p>Rp 99.000</p>
+          <button onclick="addToCart('Tumbler Aesthetic Pink', 55000)">
+            Tambah ke Keranjang
+          </button>
+        </div>
+
+        <div class="card">
+          <img src="Dreamy Macaron.jpg.jpeg" />
+          <h3>Dreamy Macaron</h3>
+          <p>Rp 99.000</p>
+          <button onclick="addToCart('Tumbler Sport Pink', 60000)">
+            Tambah ke Keranjang
+          </button>
+        </div>
+
+        <div class="card">
+          <img src="Sweet Soft.jpg.jpeg" />
+          <h3>Sweet Soft</h3>
+          <p>Rp 130.000</p>
+          <button onclick="addToCart('Tumbler Mini Cute', 35000)">
+            Tambah ke Keranjang
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="kategori" style="display: none; padding: 20px">
+      <h2>Kategori</h2>
+      <p>
+        🐇Fluffy Bunny Sparkle: Koleksi istimewa botol minum bertema kelinci
+        yang menggemaskan, hadir dengan desain lembut berhias pita dan bintang
+        untuk memancarkan keceriaan setiap hari. 💗Pinky Sparkle Premium:
+        Koleksi botol minum silver metalik dengan sentuhan mahkota pink pastel
+        yang elegan, memberikan kesan mewah namun tetap menggemaskan untuk
+        menemani hidrasi harianmu dengan penuh gaya. 🎀Mochi Ribbon: Koleksi
+        tumbler premium dengan desain handle yang kokoh dan motif pita pink
+        aestetik. 🐻Milky Bear: Koleksi botol minum dengan ilustrasi
+        menggemaskan yang menghangatkan suasana, menampilkan produk dengan palet
+        warna pastel yang lembut untuk menemani momen santai dan memberikan
+        sentuhan keceriaan di setiap tegukan. 🍭Dreamy Macaron: Koleksi botol
+        minum dengan bentuk membulat yang unik dan warna pastel yang cantik
+        layaknya kue macaron, menghadirkan produk lengkap dengan gantungan
+        lollipop yang manis untuk menambah keceriaan di setiap aktivitasmu.
+        🌸Sweet Soft: Koleksi tumbler dengan desain ceria dan warna-warni pastel
+        yang membangkitkan semangat, menampilkan produk dengan ilustrasi bunga
+        yang menggemaskan dan pegangan ergonomis untuk menemani hari-harimu
+        dengan penuh energi positif.
+      </p>
+    </section>
+
+    <section id="keranjang" style="display: none; padding: 20px">
+      <h2>Keranjang</h2>
+      <ul id="cart-items"></ul>
+      <h3>Total: Rp <span id="total">0</span></h3>
+    </section>
+
+    <footer>
+      <p>📞 08123456789 | ✉️ tya-tle@email.com</p>
+      <p>© 2026 TYA-TLE Tumbler Shop</p>
+    </footer>
+
+    <script>
+      let cart = [];
+
+      function showSection(section) {
+        document.getElementById("home").style.display = "none";
+        document.getElementById("produk").style.display = "none";
+        document.getElementById("kategori").style.display = "none";
+        document.getElementById("keranjang").style.display = "none";
+        document.getElementById(section).style.display = "block";
+      }
+
+      function addToCart(name, price) {
+        cart.push({ name, price });
+        updateCart();
+      }
+
+      function updateCart() {
+        let list = document.getElementById("cart-items");
+        list.innerHTML = "";
+        let total = 0;
+
+        cart.forEach((item) => {
+          let li = document.createElement("li");
+          li.textContent = item.name + " - Rp " + item.price;
+          list.appendChild(li);
+          total += item.price;
+        });
+
+        document.getElementById("total").textContent = total;
+        document.getElementById("cart-count").textContent = cart.length;
+      }
+    </script>
+  </body>
+</html>
